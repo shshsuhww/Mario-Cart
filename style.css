@@ -1,0 +1,132 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e5e7eb;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+#hud {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  padding: 8px 12px;
+  background: rgba(0,0,0,0.55);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+#hud .row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+#hud .row.small {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+#hud .label {
+  color: #9ca3af;
+}
+
+#hud .value {
+  font-weight: 700;
+  color: #f9fafb;
+}
+
+#hud .unit {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+/* Overlay Menu */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(15,23,42,0.95), rgba(3,7,18,0.98));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-inner {
+  max-width: 420px;
+  width: 90%;
+  padding: 24px 20px 20px;
+  border-radius: 18px;
+  background: rgba(15,23,42,0.95);
+  border: 1px solid rgba(148,163,184,0.5);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.75);
+  text-align: center;
+}
+
+.overlay-inner h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.overlay-inner p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #cbd5f5;
+}
+
+.overlay-inner p.hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.overlay-inner button {
+  margin-top: 14px;
+  border-radius: 999px;
+  border: none;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: radial-gradient(circle at top, #22c55e, #16a34a);
+  color: #f9fafb;
+  box-shadow: 0 12px 30px rgba(22,163,74,0.6);
+}
+
+.overlay-inner button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 40px rgba(22,163,74,0.7);
+}
+
+/* Responsive */
+
+@media (max-width: 640px) {
+  #hud {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .overlay-inner h1 {
+    font-size: 22px;
+  }
+}
